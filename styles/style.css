@@ -1,0 +1,454 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #15151e; /* Cor escura típica do site da F1 */
+  color: #ffffff;
+}
+
+/* Navegação */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: rgba(21, 21, 30, 0.9);
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.logo span {
+  color: #e10600; /* Vermelho F1 */
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #e10600;
+}
+
+/* Hero Section (Vídeo e Letreiro) */
+.hero {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translateX(-50%) translateY(-50%);
+  z-index: -2;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* Escurece o vídeo para o texto aparecer */
+  z-index: -1;
+}
+
+.hero-content h1 {
+  font-size: 4rem;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: 2px;
+  border-bottom: 4px solid #e10600;
+  padding-bottom: 10px;
+  transition: opacity 0.5s ease-in-out; /* Animação suave para a troca de texto */
+}
+
+/* Seção da Tabela */
+.standings-section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.standings-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #fff;
+}
+
+.table-container {
+  max-width: 800px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.f1-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #1f1f27;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.f1-table th,
+.f1-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+}
+
+.f1-table th {
+  background-color: #e10600;
+  color: white;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.f1-table tbody tr:hover {
+  background-color: #2a2a35;
+  transform: scale(1.01);
+  transition: 0.2s;
+}
+
+.f1-table tbody tr td:first-child {
+  font-weight: bold;
+  color: #e10600;
+}
+
+/** Formulário */
+
+/* =========================================
+   ESTILOS PARA AS PÁGINAS DE PILOTOS E EQUIPES
+   ========================================= */
+
+.grid-section {
+  padding: 120px 20px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.grid-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #fff;
+  text-transform: uppercase;
+  border-bottom: 3px solid #e10600;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+/* Container dos Cards em Grid */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 20px;
+}
+
+/* Estilo Base do Card */
+.card {
+  background-color: #1f1f27;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 25px rgba(225, 6, 0, 0.2);
+}
+
+/* Cabeçalho do Card de Piloto */
+.card-header {
+  height: 120px;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.card-header .number {
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.9);
+  font-style: italic;
+}
+
+/* Corpo do Card */
+.card-body {
+  padding: 20px;
+}
+
+.card-body h3 {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.team-name {
+  color: #aaa;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+/* Especificidades do Card de Equipe */
+.team-card {
+  position: relative;
+  padding-top: 10px;
+}
+
+.team-card .card-body p {
+  color: #ccc;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+
+/* Barra de Cores das Equipes */
+.team-color-bar {
+  height: 8px;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* Botões da Hero */
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.btn-hero {
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: none;
+}
+
+.btn-primary {
+  background-color: #e10600;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #b30500;
+  transform: scale(1.05);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background-color: white;
+  color: black;
+  transform: scale(1.05);
+}
+
+/* Estilo do Footer */
+.f1-footer {
+  background-color: #0b0b10;
+  padding: 60px 20px 30px;
+  border-top: 3px solid #e10600;
+  margin-top: 50px;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.footer-logo {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.footer-logo span {
+  color: #e10600;
+}
+
+.footer-links {
+  margin: 25px 0;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.footer-links a {
+  color: #aaa;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #fff;
+}
+
+.copyright {
+  color: #555;
+  font-size: 0.85rem;
+  margin-top: 30px;
+}
+
+/* Estilos da Página de Sucesso */
+.success-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background: radial-gradient(circle, #1f1f27 0%, #15151e 100%);
+  text-align: center;
+  padding: 20px;
+}
+
+.success-container h1 {
+  font-size: 3rem;
+  margin-top: 20px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.success-details {
+  margin: 20px 0 40px;
+  color: #aaa;
+  font-size: 1.1rem;
+}
+
+/* Cores Adicionais para o Grid 2026 */
+.aston {
+  background-color: #006f62;
+} /* Verde Britânico */
+.audi {
+  background-color: #f50537;
+} /* Vermelho/Preto Audi */
+/* Paleta Oficial de Cores 2026 */
+.redbull {
+  background: linear-gradient(135deg, #0600ef, #ed0a3f);
+}
+.ferrari {
+  background-color: #dc0000;
+}
+.mclaren {
+  background-color: #ff8700;
+}
+.mercedes {
+  background-color: #00d2be;
+}
+.aston {
+  background-color: #006f62;
+}
+.audi {
+  background-color: #f50537;
+}
+.alpine {
+  background-color: #0090ff;
+}
+.williams {
+  background-color: #005aff;
+}
+.vcarb {
+  background-color: #6692ff;
+}
+.haas {
+  background-color: #ffffff;
+} /* Haas costuma ser branco/vermelho/preto */
+
+/* Container do Carrossel */
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.carousel-container {
+  overflow: hidden;
+  width: 850px; /* Largura para caber exatamente 2 cards + gap */
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.slide {
+  min-width: 100%; /* Cada slide (par de cards) ocupa o container todo */
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
+.slide .card {
+  width: 380px;
+  background-color: rgba(31, 31, 39, 0.85);
+  backdrop-filter: blur(10px); /* Efeito de vidro para ver o vídeo atrás */
+}
+
+/* Botões de Navegação */
+.nav-btn {
+  background-color: #e10600;
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: 0.3s;
+  z-index: 20;
+}
+
+.nav-btn:hover {
+  background-color: white;
+  color: #e10600;
+  transform: scale(1.1);
+}

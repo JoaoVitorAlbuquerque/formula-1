@@ -1,0 +1,52 @@
+/* Container principal do ícone (o círculo vermelho) */
+.check-icon {
+  width: 80px;
+  height: 80px;
+  position: relative; /* Necessário para que o ícone interno se posicione em relação a este círculo */
+  border-radius: 50%; /* Transforma o quadrado em um círculo perfeito */
+  box-sizing: content-box; /* Garante que o tamanho final inclua apenas o conteúdo, facilitando o cálculo da borda */
+  border: 4px solid #e10600; /* A borda vermelha da F1 que delimita o ícone */
+  margin: 0 auto; /* Centraliza o círculo horizontalmente no container pai */
+}
+
+/* O símbolo de "V" (Check) criado com um Pseudo-elemento */
+.check-icon::after {
+  content: ""; /* Necessário para que o pseudo-elemento exista visualmente */
+  position: absolute; /* Permite posicionar o "V" em qualquer lugar dentro do círculo */
+  top: 15px; /* Distância do topo do círculo */
+  left: 10px; /* Distância da esquerda do círculo */
+  width: 40px; /* Largura total do símbolo de check */
+  height: 20px; /* Altura total do símbolo de check */
+
+  /* Criando o desenho do "V" usando apenas as bordas esquerda e inferior de um retângulo */
+  border-left: 4px solid #e10600;
+  border-bottom: 4px solid #e10600;
+
+  /* Rotaciona o retângulo para que as bordas fiquem inclinadas como um símbolo de confirmação */
+  transform: rotate(-45deg);
+
+  /* Aplica a animação definida no @keyframes abaixo */
+  /* 0.8s: duração | ease-in-out: aceleração suave | forwards: mantém o estado final da animação */
+  animation: check-anim 0.8s ease-in-out forwards;
+
+  opacity: 0; /* Começa invisível para ser revelado pela animação */
+}
+
+/* Definição da linha do tempo da animação (O movimento do desenho) */
+@keyframes check-anim {
+  0% {
+    height: 0; /* O desenho começa com tamanho zero */
+    width: 0;
+    opacity: 0; /* Totalmente transparente */
+  }
+  50% {
+    height: 0; /* Primeiro, a animação "estica" a largura (a base do V) */
+    width: 40px;
+    opacity: 1; /* Torna-se visível */
+  }
+  100% {
+    height: 20px; /* Por fim, a animação "estica" a altura (a perna do V), completando o desenho */
+    width: 40px;
+    opacity: 1; /* Mantém a visibilidade */
+  }
+}

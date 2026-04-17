@@ -1,0 +1,71 @@
+/* Seção externa que envolve o formulário */
+.contact-section {
+  /* 120px no topo para compensar a navbar fixa, 20px nas laterais e 80px na base */
+  padding: 120px 20px 80px;
+
+  /* Flexbox usado para centralizar o formulário horizontalmente na tela */
+  display: flex;
+  justify-content: center;
+}
+
+/* O "card" ou caixa do formulário */
+.contact-form {
+  background-color: #1f1f27; /* Tom de cinza muito escuro, padrão da F1 */
+  padding: 40px; /* Espaçamento interno para o conteúdo não tocar nas bordas */
+  border-radius: 8px; /* Arredondamento leve para um visual moderno */
+  width: 100%; /* Ocupa toda a largura disponível... */
+  max-width: 500px; /* ...até o limite de 500px (para não ficar largo demais em PCs) */
+
+  /* Uma borda superior grossa em vermelho (#e10600) para criar identidade com a marca */
+  border-top: 5px solid #e10600;
+}
+
+/* Título da seção de contato */
+.contact-form h2 {
+  margin-bottom: 20px; /* Empurra o primeiro campo para baixo */
+}
+
+/* Container de cada campo (Label + Input) */
+.form-group {
+  margin-bottom: 20px; /* Espaçamento consistente entre um campo e outro */
+  text-align: left; /* Garante que os rótulos fiquem alinhados à esquerda */
+}
+
+/* Rótulos dos campos (Nome, E-mail, etc.) */
+.form-group label {
+  display: block; /* Força o label a ocupar uma linha própria acima do input */
+  margin-bottom: 8px; /* Espaço entre o texto do rótulo e o campo de digitação */
+}
+
+/* Estilização conjunta dos campos de texto e área de mensagem */
+.form-group input,
+.form-group textarea {
+  width: 100%; /* Faz o campo ocupar toda a largura do card */
+  padding: 10px; /* Espaço interno para o texto digitado não encostar nas bordas */
+  background-color: #15151e; /* Fundo ligeiramente mais escuro que o card para criar contraste */
+  border: 1px solid #333; /* Borda sutil para definir o campo no fundo escuro */
+  color: white; /* Cor da letra ao digitar */
+  border-radius: 4px; /* Bordas suavemente arredondadas */
+}
+
+/* Botão de envio (Submit) */
+.btn-submit {
+  background-color: #e10600; /* Vermelho vibrante da Fórmula 1 */
+  color: white; /* Texto em branco para alto contraste */
+  border: none; /* Remove a borda padrão do navegador */
+  padding: 12px 20px; /* Tamanho confortável para clique */
+  width: 100%; /* Botão ocupa toda a largura do formulário (estilo bloco) */
+  font-size: 1rem; /* Tamanho de fonte padrão legível */
+  font-weight: bold; /* Texto em negrito para passar importância */
+  cursor: pointer; /* Transforma o mouse na "mãozinha" de link */
+  border-radius: 4px; /* Segue o padrão de arredondamento dos inputs */
+
+  /* Transição suave de 0.3 segundos para a cor de fundo (usada no hover) */
+  transition: background-color 0.3s;
+}
+
+/* Efeito ao passar o mouse sobre o botão */
+.btn-submit:hover {
+  /* Muda para um vermelho mais escuro, indicando que o botão é clicável */
+  background-color: #b30500;
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F1 Hub | Equipes</title>
+    <link rel="stylesheet" href="./styles/style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="logo">F1<span>HUB</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pilotos.html">Pilotos</a></li>
+        <li><a href="equipes.html" class="active">Equipes</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <header class="hero teams-hero">
+      <video autoplay loop muted playsinline class="bg-video">
+        <source src="./assets/videos/video-equipes.mp4" type="video/mp4" />
+      </video>
+      <div class="overlay"></div>
+
+      <section class="carousel-section">
+        <h2>Equipes 2026</h2>
+
+        <div class="carousel-wrapper">
+          <button class="nav-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+
+          <div class="carousel-container">
+            <div class="carousel-track" id="track">
+              <div class="slide">
+                <div class="card">
+                  <div class="team-color-bar redbull"></div>
+                  <div class="card-body">
+                    <h3>Red Bull Ford</h3>
+                    <p>Milton Keynes, UK</p>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="team-color-bar ferrari"></div>
+                  <div class="card-body">
+                    <h3>Scuderia Ferrari</h3>
+                    <p>Maranello, IT</p>
+                  </div>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="card">
+                  <div class="team-color-bar mclaren"></div>
+                  <div class="card-body">
+                    <h3>McLaren</h3>
+                    <p>Woking, UK</p>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="team-color-bar mercedes"></div>
+                  <div class="card-body">
+                    <h3>Mercedes-AMG</h3>
+                    <p>Brackley, UK</p>
+                  </div>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="card">
+                  <div class="team-color-bar aston"></div>
+                  <div class="card-body">
+                    <h3>Aston Martin</h3>
+                    <p>Silverstone, UK</p>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="team-color-bar audi"></div>
+                  <div class="card-body">
+                    <h3>Audi F1 Team</h3>
+                    <p>Neuburg, DE</p>
+                  </div>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="card">
+                  <div class="team-color-bar alpine"></div>
+                  <div class="card-body">
+                    <h3>Alpine</h3>
+                    <p>Enstone, UK</p>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="team-color-bar williams"></div>
+                  <div class="card-body">
+                    <h3>Williams</h3>
+                    <p>Grove, UK</p>
+                  </div>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="card">
+                  <div class="team-color-bar vcarb"></div>
+                  <div class="card-body">
+                    <h3>Racing Bulls</h3>
+                    <p>Faenza, IT</p>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="team-color-bar haas"></div>
+                  <div class="card-body">
+                    <h3>Haas F1 Team</h3>
+                    <p>Kannapolis, US</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="nav-btn next" onclick="moveSlide(1)">&#10095;</button>
+        </div>
+      </section>
+    </header>
+
+    <script src="script.js"></script>
+  </body>
+</html>
